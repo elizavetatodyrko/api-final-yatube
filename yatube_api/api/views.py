@@ -48,9 +48,8 @@ class CommentViewSet(viewsets.ModelViewSet):
         serializer.save(author=self.request.user, post=self.get_post())
 
 
-class FollowViewSet(mixins.ListModelMixin,
-                     mixins.CreateModelMixin,
-                     viewsets.GenericViewSet):
+class FollowViewSet(mixins.ListModelMixin, mixins.CreateModelMixin,
+                    viewsets.GenericViewSet):
     """Подписки: доступны только аутентифицированным пользователям.
     GET — список подписок текущего пользователя (+ поиск по search).
     POST — подписать текущего пользователя на переданного в теле запроса.
